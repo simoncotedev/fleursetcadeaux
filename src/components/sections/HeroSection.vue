@@ -1,9 +1,21 @@
 <script setup>
+import { onMounted, ref } from 'vue'
 import headerBgUrl from '../../assets/concept1/header-bg.webp'
 import foodGifUrl from '../../assets/concept1/food-bg.webm'
 import { useLanguage } from '../../composables/useLanguage'
 
 const { lang } = useLanguage()
+const videoRef = ref(null)
+
+const playBackgroundVideo = () => {
+  if (!videoRef.value) return
+
+  videoRef.value.muted = true
+  videoRef.value.defaultMuted = true
+  videoRef.value.play().catch(() => {})
+}
+
+onMounted(playBackgroundVideo)
 
 const t = {
   fr: { left: 'Cuisine Japonaise', right: 'Bar à Saké + Vin' },
@@ -35,7 +47,17 @@ const t = {
 
     <!-- Desktop food image overlay -->
     <div class="hidden md:block absolute right-0 md:bottom-[-160px] lg:bottom-[-190px] xl:bottom-[-220px] md:w-[42%] lg:w-[40%] xl:w-[38%] z-20 shadow-2xl pr-8">
-      <video :src="foodGifUrl" class="w-full object-cover" autoplay loop muted playsinline />
+      <video
+        ref="videoRef"
+        :src="foodGifUrl"
+        class="w-full object-cover"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        @canplay="playBackgroundVideo"
+      />
     </div>
   </section>
 </template>

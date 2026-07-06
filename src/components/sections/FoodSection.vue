@@ -8,7 +8,11 @@ const videoRef = ref(null)
 const transform = ref('')
 
 const resumeVideo = () => {
-  videoRef.value?.play().catch(() => {})
+  if (!videoRef.value) return
+
+  videoRef.value.muted = true
+  videoRef.value.defaultMuted = true
+  videoRef.value.play().catch(() => {})
 }
 
 const handleScroll = () => {
@@ -29,6 +33,7 @@ const handleScroll = () => {
 
 onMounted(() => {
   handleScroll()
+  resumeVideo()
   window.addEventListener('scroll', handleScroll, { passive: true })
   screen.orientation?.addEventListener('change', resumeVideo)
 })
@@ -41,7 +46,17 @@ onBeforeUnmount(() => {
 
 <template>
   <section ref="sectionRef" class="relative z-10">
-    <video ref="videoRef" :src="foodGifUrl" class="w-full min-h-[40vw]" autoplay loop muted playsinline />
+    <video
+      ref="videoRef"
+      :src="foodGifUrl"
+      class="w-full min-h-[40vw]"
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      @canplay="resumeVideo"
+    />
 
     <div
       class="absolute top-[-55px] left-0 will-change-transform"
