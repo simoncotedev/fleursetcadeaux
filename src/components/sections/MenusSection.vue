@@ -1,47 +1,10 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
-import { useStoryblokApi, useStoryblokBridge } from '@storyblok/vue'
+import { onMounted, ref } from 'vue'
 import { useLanguage } from '../../composables/useLanguage'
+import { useStoryblokMenus } from '../../composables/useStoryblokMenus'
 
 const buttonsRef = ref(null)
-const storyblokApi = useStoryblokApi()
-const menuStory = ref(null)
-
-const storyblokToken = import.meta.env.VITE_STORYBLOK_ACCESS_TOKEN
-const storyblokMenuStory = import.meta.env.VITE_STORYBLOK_MENU_STORY || 'menus'
-const storyblokVersion = import.meta.env.PROD ? 'published' : 'draft'
-
-const fallbackFoodMenuUrl = 'https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0'
-const fallbackDrinkMenuUrl = 'https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0'
-
-const getAssetUrl = (asset) => {
-  if (!asset) return ''
-  if (typeof asset === 'string') return asset
-  return asset.filename || asset.url || ''
-}
-
-const foodMenuUrl = computed(() => getAssetUrl(menuStory.value?.content?.food_menu) || fallbackFoodMenuUrl)
-const drinkMenuUrl = computed(() => getAssetUrl(menuStory.value?.content?.drink_menu) || fallbackDrinkMenuUrl)
-
-const loadStoryblokMenus = async () => {
-  if (!storyblokToken) return
-
-  try {
-    const { data } = await storyblokApi.get(`cdn/stories/${storyblokMenuStory}`, {
-      version: storyblokVersion,
-    })
-
-    menuStory.value = data.story
-
-    if (!import.meta.env.PROD) {
-      useStoryblokBridge(data.story.id, (updatedStory) => {
-        menuStory.value = updatedStory
-      })
-    }
-  } catch (error) {
-    console.warn('Storyblok menu files could not be loaded. Rendering fallback menu links instead.', error)
-  }
-}
+const { foodMenuUrl, drinkMenuUrl, loadStoryblokMenus } = useStoryblokMenus()
 
 onMounted(() => {
   const observer = new IntersectionObserver(([entry]) => {

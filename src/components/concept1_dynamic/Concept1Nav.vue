@@ -1,29 +1,44 @@
 <script setup>
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import logoUrl from '../../assets/concept1/flowers.png'
 import { useLanguage } from '../../composables/useLanguage'
+import { useStoryblokMenus } from '../../composables/useStoryblokMenus'
 
 const isOpen = ref(false)
 const { lang, toggle } = useLanguage()
+const { foodMenuUrl, drinkMenuUrl, loadStoryblokMenus } = useStoryblokMenus()
 
-const links = {
+const staticLinks = {
   fr: [
     { label: 'Réservation', href: 'https://booking.libroreserve.com/237aca3151e2466/QC016223038468/seat', external: true, mobileOnly: true },
-    { label: 'Menu', href: 'https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0', external: true },
-    { label: 'Saké & Vin', href: 'https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0', external: true },
     { label: 'Boutique', href: 'https://fleurs-et-cadeaux.square.site/', external: true },
     { label: 'Bar Sans Soleil', href: 'https://www.sanssoleilmtl.com/', external: true },
     { label: 'Cadence Café', href: 'https://www.cadencecafemtl.com/', external: true },
   ],
   en: [
     { label: 'Reservation', href: 'https://booking.libroreserve.com/237aca3151e2466/QC016223038468/seat', external: true, mobileOnly: true },
-    { label: 'Menu', href: 'https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0', external: true },
-    { label: 'Saké & Wine', href: 'https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0', external: true },
     { label: 'Shop', href: 'https://fleurs-et-cadeaux.square.site/', external: true },
     { label: 'Sans Soleil Bar', href: 'https://www.sanssoleilmtl.com/', external: true },
     { label: 'Cadence Café', href: 'https://www.cadencecafemtl.com/', external: true },
   ],
 }
+
+const links = computed(() => ({
+  fr: [
+    staticLinks.fr[0],
+    { label: 'Menu', href: foodMenuUrl.value, external: true, download: true },
+    { label: 'Saké & Vin', href: drinkMenuUrl.value, external: true, download: true },
+    ...staticLinks.fr.slice(1),
+  ],
+  en: [
+    staticLinks.en[0],
+    { label: 'Menu', href: foodMenuUrl.value, external: true, download: true },
+    { label: 'Saké & Wine', href: drinkMenuUrl.value, external: true, download: true },
+    ...staticLinks.en.slice(1),
+  ],
+}))
+
+onMounted(loadStoryblokMenus)
 
 watch(isOpen, (open) => {
   if (typeof document === 'undefined') return
@@ -91,6 +106,7 @@ onBeforeUnmount(() => {
               :href="link.href"
               :target="link.external ? '_blank' : undefined"
               :rel="link.external ? 'noopener noreferrer' : undefined"
+              :download="link.download || undefined"
               :class="link.mobileOnly ? 'md:hidden' : ''"
               class="block rounded-md px-3 py-3 text-center font-inter text-[16px] font-semibold uppercase tracking-[0.02em] text-[#ea0050] hover:bg-[#ea0050]/5"
               @click="isOpen = false"
