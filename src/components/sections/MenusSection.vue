@@ -1,8 +1,47 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { useStoryblokApi, useStoryblokBridge } from '@storyblok/vue'
 import { useLanguage } from '../../composables/useLanguage'
 
 const buttonsRef = ref(null)
+const storyblokApi = useStoryblokApi()
+const menuStory = ref(null)
+
+const storyblokToken = import.meta.env.VITE_STORYBLOK_ACCESS_TOKEN
+const storyblokMenuStory = import.meta.env.VITE_STORYBLOK_MENU_STORY || 'menus'
+const storyblokVersion = import.meta.env.PROD ? 'published' : 'draft'
+
+const fallbackFoodMenuUrl = 'https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0'
+const fallbackDrinkMenuUrl = 'https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0'
+
+const getAssetUrl = (asset) => {
+  if (!asset) return ''
+  if (typeof asset === 'string') return asset
+  return asset.filename || asset.url || ''
+}
+
+const foodMenuUrl = computed(() => getAssetUrl(menuStory.value?.content?.food_menu) || fallbackFoodMenuUrl)
+const drinkMenuUrl = computed(() => getAssetUrl(menuStory.value?.content?.drink_menu) || fallbackDrinkMenuUrl)
+
+const loadStoryblokMenus = async () => {
+  if (!storyblokToken) return
+
+  try {
+    const { data } = await storyblokApi.get(`cdn/stories/${storyblokMenuStory}`, {
+      version: storyblokVersion,
+    })
+
+    menuStory.value = data.story
+
+    if (!import.meta.env.PROD) {
+      useStoryblokBridge(data.story.id, (updatedStory) => {
+        menuStory.value = updatedStory
+      })
+    }
+  } catch (error) {
+    console.warn('Storyblok menu files could not be loaded. Rendering fallback menu links instead.', error)
+  }
+}
 
 onMounted(() => {
   const observer = new IntersectionObserver(([entry]) => {
@@ -12,6 +51,7 @@ onMounted(() => {
     }
   }, { threshold: 0.2 })
   if (buttonsRef.value) observer.observe(buttonsRef.value)
+  loadStoryblokMenus()
 })
 
 const { lang } = useLanguage()
@@ -54,17 +94,19 @@ const t = {
           {{ t[lang].reserve }}
         </a>
         <a
-          href="https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0"
+          :href="foodMenuUrl"
           target="_blank"
           rel="noopener noreferrer"
+          download
           class="slide-in delay-2 block w-full rounded-2xl bg-[#fffdf7] py-4 text-center font-inter text-[15px] font-semibold tracking-[-0.2px] text-black"
         >
           MENU
         </a>
         <a
-          href="https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0"
+          :href="drinkMenuUrl"
           target="_blank"
           rel="noopener noreferrer"
+          download
           class="slide-in delay-3 block w-full rounded-2xl bg-[#fffdf7] py-4 text-center font-inter text-[15px] font-semibold tracking-[-0.2px] text-black"
         >
           {{ t[lang].sake }}
@@ -83,17 +125,19 @@ const t = {
       </div>
       <div class="flex gap-4 w-fit">
         <a
-          href="https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0"
+          :href="foodMenuUrl"
           target="_blank"
           rel="noopener noreferrer"
+          download
           class="md:w-28 lg:w-40 xl:w-54 text-center bg-[#fffdf7] px-2 py-3 font-inter font-semibold tracking-[-0.2px] text-black underline hover:opacity-80 transition-opacity md:text-[12px] lg:text-[14px] xl:text-[15px]"
         >
           {{ t[lang].eat }}
         </a>
         <a
-          href="https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0"
+          :href="drinkMenuUrl"
           target="_blank"
           rel="noopener noreferrer"
+          download
           class="md:w-28 lg:w-40 xl:w-54 text-center bg-[#fffdf7] px-2 py-3 font-inter font-semibold tracking-[-0.2px] text-black underline hover:opacity-80 transition-opacity md:text-[12px] lg:text-[14px] xl:text-[15px]"
         >
           {{ t[lang].drink }}
