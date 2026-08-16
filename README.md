@@ -1,6 +1,6 @@
 # Fleurs & Cadeaux
 
-Vue 3 + Vite site with menu PDF links managed in Storyblok.
+Vue 3 + Vite site with a menu PDF link managed in Storyblok.
 
 ## Storyblok setup
 
@@ -17,18 +17,16 @@ VITE_STORYBLOK_MENU_STORY=menus
 
 4. If your Storyblok space is not in the EU region, set `VITE_STORYBLOK_REGION` too.
 5. In Storyblok, create a content type component named `menu_files`.
-6. Add these Asset fields:
-   - `food_menu`
-   - `drink_menu`
+6. Add an Asset field named `menu`.
 7. Go to Content and create a story named `Menus` with slug `menus`.
-8. Use the `menu_files` content type and upload/select the menu PDFs in those fields.
+8. Use the `menu_files` content type and upload/select the menu PDF in that field.
 9. Run the site:
 
 ```bash
 npm run dev
 ```
 
-Without `VITE_STORYBLOK_ACCESS_TOKEN`, or if Storyblok content cannot be loaded, the app renders the existing fallback Dropbox menu links.
+Without `VITE_STORYBLOK_ACCESS_TOKEN`, or if Storyblok content cannot be loaded, the menu link is unavailable until the Storyblok asset is configured.
 
 ## Development
 

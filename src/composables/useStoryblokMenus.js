@@ -1,9 +1,6 @@
 import { computed, ref } from 'vue'
 import { useStoryblokApi, useStoryblokBridge } from '@storyblok/vue'
 
-const fallbackFoodMenuUrl = 'https://www.dropbox.com/scl/fi/79re4tr4ietf92ucw635v/FC-MENU.pdf?rlkey=ufu78k4dil7lr8i1eocpdcqsc&e=1&dl=0'
-const fallbackDrinkMenuUrl = 'https://www.dropbox.com/scl/fi/dsl0553bgacol1v6u0r43/FC-VIN-SAKE.pdf?rlkey=bx7vivdzle505azpss32od9qo&e=1&dl=0'
-
 const menuStory = ref(null)
 const hasLoaded = ref(false)
 const isLoading = ref(false)
@@ -40,7 +37,7 @@ export function useStoryblokMenus() {
         })
       }
     } catch (error) {
-      console.warn('Storyblok menu files could not be loaded. Rendering fallback menu links instead.', error)
+      console.warn('Storyblok menu file could not be loaded.', error)
       hasLoaded.value = true
     } finally {
       isLoading.value = false
@@ -48,8 +45,11 @@ export function useStoryblokMenus() {
   }
 
   return {
-    foodMenuUrl: computed(() => getAssetUrl(menuStory.value?.content?.food_menu) || fallbackFoodMenuUrl),
-    drinkMenuUrl: computed(() => getAssetUrl(menuStory.value?.content?.drink_menu) || fallbackDrinkMenuUrl),
+    menuUrl: computed(() => {
+      const content = menuStory.value?.content
+
+      return getAssetUrl(content?.menu) || getAssetUrl(content?.food_menu)
+    }),
     loadStoryblokMenus,
   }
 }

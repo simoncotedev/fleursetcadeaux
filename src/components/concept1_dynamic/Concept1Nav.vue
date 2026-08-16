@@ -6,7 +6,7 @@ import { useStoryblokMenus } from '../../composables/useStoryblokMenus'
 
 const isOpen = ref(false)
 const { lang, toggle } = useLanguage()
-const { foodMenuUrl, drinkMenuUrl, loadStoryblokMenus } = useStoryblokMenus()
+const { menuUrl, loadStoryblokMenus } = useStoryblokMenus()
 
 const staticLinks = {
   fr: [
@@ -26,14 +26,12 @@ const staticLinks = {
 const links = computed(() => ({
   fr: [
     staticLinks.fr[0],
-    { label: 'Menu', href: foodMenuUrl.value, external: true, download: true },
-    { label: 'Saké & Vin', href: drinkMenuUrl.value, external: true, download: true },
+    { label: 'Menu', href: menuUrl.value, external: true, download: true },
     ...staticLinks.fr.slice(1),
   ],
   en: [
     staticLinks.en[0],
-    { label: 'Menu', href: foodMenuUrl.value, external: true, download: true },
-    { label: 'Saké & Wine', href: drinkMenuUrl.value, external: true, download: true },
+    { label: 'Menu', href: menuUrl.value, external: true, download: true },
     ...staticLinks.en.slice(1),
   ],
 }))

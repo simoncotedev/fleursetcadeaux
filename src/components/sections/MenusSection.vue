@@ -4,7 +4,7 @@ import { useLanguage } from '../../composables/useLanguage'
 import { useStoryblokMenus } from '../../composables/useStoryblokMenus'
 
 const buttonsRef = ref(null)
-const { foodMenuUrl, drinkMenuUrl, loadStoryblokMenus } = useStoryblokMenus()
+const { menuUrl, loadStoryblokMenus } = useStoryblokMenus()
 
 onMounted(() => {
   const observer = new IntersectionObserver(([entry]) => {
@@ -22,21 +22,17 @@ const { lang } = useLanguage()
 const t = {
   fr: {
     reserve: 'RÉSERVATION',
-    sake: 'SAKÉ & VIN',
     disclaimer: '*Nos menus peuvent varier sans préavis.',
     heading1: 'Nos',
     heading2: 'Menus',
-    eat: 'À manger',
-    drink: 'À boire',
+    menu: 'Menu',
   },
   en: {
     reserve: 'RESERVATION',
-    sake: 'SAKÉ & WINE',
     disclaimer: '*Our menus may change without notice.',
     heading1: 'Our',
     heading2: 'Menus',
-    eat: 'To eat',
-    drink: 'To drink',
+    menu: 'Menu',
   },
 }
 </script>
@@ -57,22 +53,13 @@ const t = {
           {{ t[lang].reserve }}
         </a>
         <a
-          :href="foodMenuUrl"
+          :href="menuUrl"
           target="_blank"
           rel="noopener noreferrer"
           download
           class="slide-in delay-2 block w-full rounded-2xl bg-[#fffdf7] py-4 text-center font-inter text-[15px] font-semibold tracking-[-0.2px] text-black"
         >
-          MENU
-        </a>
-        <a
-          :href="drinkMenuUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          download
-          class="slide-in delay-3 block w-full rounded-2xl bg-[#fffdf7] py-4 text-center font-inter text-[15px] font-semibold tracking-[-0.2px] text-black"
-        >
-          {{ t[lang].sake }}
+          {{ t[lang].menu }}
         </a>
       </div>
       <p class="mt-4 font-inter text-[11px] italic tracking-[-0.3px] text-[#fffdf7]/70">
@@ -88,22 +75,13 @@ const t = {
       </div>
       <div class="flex gap-4 w-fit">
         <a
-          :href="foodMenuUrl"
+          :href="menuUrl"
           target="_blank"
           rel="noopener noreferrer"
           download
           class="md:w-28 lg:w-40 xl:w-54 text-center bg-[#fffdf7] px-2 py-3 font-inter font-semibold tracking-[-0.2px] text-black underline hover:opacity-80 transition-opacity md:text-[12px] lg:text-[14px] xl:text-[15px]"
         >
-          {{ t[lang].eat }}
-        </a>
-        <a
-          :href="drinkMenuUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          download
-          class="md:w-28 lg:w-40 xl:w-54 text-center bg-[#fffdf7] px-2 py-3 font-inter font-semibold tracking-[-0.2px] text-black underline hover:opacity-80 transition-opacity md:text-[12px] lg:text-[14px] xl:text-[15px]"
-        >
-          {{ t[lang].drink }}
+          {{ t[lang].menu }}
         </a>
       </div>
       <p class="font-inter text-[11px] italic tracking-[-0.3px] text-[#fffdf7]/70">
@@ -126,7 +104,6 @@ const t = {
 
 .in-view .delay-1 { animation-delay: 0.1s; }
 .in-view .delay-2 { animation-delay: 0.3s; }
-.in-view .delay-3 { animation-delay: 0.5s; }
 
 @keyframes slideIn {
   to {
