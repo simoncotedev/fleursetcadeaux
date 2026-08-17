@@ -23,15 +23,15 @@ const t = {
   fr: {
     reserve: 'RÉSERVATION',
     disclaimer: '*Nos menus peuvent varier sans préavis.',
-    heading1: 'Nos',
-    heading2: 'Menus',
+    heading1: 'Notre',
+    heading2: 'Menu',
     menu: 'Menu',
   },
   en: {
     reserve: 'RESERVATION',
     disclaimer: '*Our menus may change without notice.',
     heading1: 'Our',
-    heading2: 'Menus',
+    heading2: 'Menu',
     menu: 'Menu',
   },
 }
