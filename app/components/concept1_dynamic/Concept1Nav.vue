@@ -1,12 +1,12 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import logoUrl from '../../assets/concept1/flowers.png'
 import { useLanguage } from '../../composables/useLanguage'
 import { useStoryblokMenus } from '../../composables/useStoryblokMenus'
 
 const isOpen = ref(false)
-const { lang, toggle } = useLanguage()
-const { menuUrl, loadStoryblokMenus } = useStoryblokMenus()
+const { lang, otherLangPath } = useLanguage()
+const { menuUrl } = useStoryblokMenus()
 
 const staticLinks = {
   fr: [
@@ -35,8 +35,6 @@ const links = computed(() => ({
     ...staticLinks.en.slice(1),
   ],
 }))
-
-onMounted(loadStoryblokMenus)
 
 watch(isOpen, (open) => {
   if (typeof document === 'undefined') return
@@ -141,12 +139,14 @@ onBeforeUnmount(() => {
                   </svg>
                 </a>
               </div>
-              <button
-                @click="toggle"
+              <NuxtLink
+                :to="otherLangPath"
+                :hreflang="lang === 'fr' ? 'en-CA' : 'fr-CA'"
                 class="p-2 font-inter text-[13px] md:text-[15px] font-semibold tracking-[0.05em] text-[#ea0050] hover:opacity-70 transition-opacity"
+                @click="isOpen = false"
               >
                 {{ lang === 'fr' ? 'EN' : 'FR' }}
-              </button>
+              </NuxtLink>
             </div>
           </div>
         </nav>
