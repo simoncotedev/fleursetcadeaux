@@ -4,7 +4,7 @@ import { useLanguage } from '../../composables/useLanguage'
 import { useStoryblokMenus } from '../../composables/useStoryblokMenus'
 
 const buttonsRef = ref(null)
-const { menuUrl, loadStoryblokMenus } = useStoryblokMenus()
+const { menuUrl } = useStoryblokMenus()
 
 onMounted(() => {
   const observer = new IntersectionObserver(([entry]) => {
@@ -14,7 +14,6 @@ onMounted(() => {
     }
   }, { threshold: 0.2 })
   if (buttonsRef.value) observer.observe(buttonsRef.value)
-  loadStoryblokMenus()
 })
 
 const { lang } = useLanguage()

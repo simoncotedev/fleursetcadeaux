@@ -1,6 +1,5 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import Concept1MobileA from './components/Concept1MobileA.vue'
 import flowersUrl from './assets/concept1/flowers.png'
 
 const loading = ref(true)
@@ -35,7 +34,7 @@ onMounted(() => {
       <p class="splash-name">Fleurs & Cadeaux</p>
     </div>
   </Transition>
-  <Concept1MobileA />
+  <NuxtPage />
 </template>
 
 <style scoped>

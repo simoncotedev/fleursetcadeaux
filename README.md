@@ -1,6 +1,9 @@
 # Fleurs & Cadeaux
 
-Vue 3 + Vite site with a menu PDF link managed in Storyblok.
+Nuxt 4 site, pre-rendered to static HTML (`nuxt generate`), with a menu PDF link managed in Storyblok.
+
+- `/` is the French page, `/en` the English page.
+- The Storyblok menu link is baked into the HTML at build time and refreshed in the browser on load.
 
 ## Storyblok setup
 
@@ -26,6 +29,8 @@ VITE_STORYBLOK_MENU_STORY=menus
 npm run dev
 ```
 
+The `VITE_*` names still work; `NUXT_PUBLIC_STORYBLOK_TOKEN`, `NUXT_PUBLIC_STORYBLOK_MENU_STORY` and `NUXT_PUBLIC_STORYBLOK_REGION` work too.
+
 Without `VITE_STORYBLOK_ACCESS_TOKEN`, or if Storyblok content cannot be loaded, the menu link is unavailable until the Storyblok asset is configured.
 
 ## Development
@@ -33,5 +38,13 @@ Without `VITE_STORYBLOK_ACCESS_TOKEN`, or if Storyblok content cannot be loaded,
 ```bash
 npm install
 npm run dev
-npm run build
+npm run build    # static site in dist/ (copy of .output/public)
+npm run preview
 ```
+
+## Deploy (Render static site)
+
+- Build command: `npm install && npm run build`
+- Publish directory: `dist` (or `.output/public`)
+- No SPA rewrite rule is needed: every page is a real HTML file and `404.html` is generated.
+- Optional: add the Render deploy hook URL as a Storyblok webhook on publish so the menu link in the HTML stays fresh.
