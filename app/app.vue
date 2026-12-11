@@ -42,7 +42,7 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #0d0d0d;
+  background: #141010;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -60,11 +60,9 @@ onMounted(() => {
   font-size: 28px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #0d0d0d;
-  background: #ff2e88;
-  padding: 2px 14px;
-  transform: rotate(-3deg);
-  box-shadow: 5px 5px 0 #e8ff3a;
+  color: #f3e7cb;
+  -webkit-text-stroke: 1px #141010;
+  text-shadow: 3px 3px 0 #b3122e;
   animation: nameIn 0.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 

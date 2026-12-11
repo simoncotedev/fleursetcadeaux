@@ -1,9 +1,9 @@
 <script setup>
-import PunkHome from '~/components/punk/PunkHome.vue'
+import TattooHome from '~/components/tattoo/TattooHome.vue'
 
 useSiteHead()
 </script>
 
 <template>
-  <PunkHome />
+  <TattooHome />
 </template>
