@@ -1,7 +1,9 @@
 <script setup>
+import TattooHome from '~/components/tattoo/TattooHome.vue'
+
 useSiteHead()
 </script>
 
 <template>
-  <Concept1MobileA />
+  <TattooHome />
 </template>
