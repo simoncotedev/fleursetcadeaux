@@ -1,7 +1,9 @@
 <script setup>
+import PunkHome from '~/components/punk/PunkHome.vue'
+
 useSiteHead()
 </script>
 
 <template>
-  <Concept1MobileA />
+  <PunkHome />
 </template>
