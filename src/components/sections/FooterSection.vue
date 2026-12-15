@@ -6,8 +6,8 @@ const { lang } = useLanguage()
 const FORM_URL = 'https://docs.google.com/forms/d/1B-aBUEJCcuVdN32LN58HS3LWjd6jTLwccVvVqsaQ450/viewform'
 
 const t = {
-  fr: { label: 'Infolettre', button: "S'inscrire" },
-  en: { label: 'Newsletter', button: 'Subscribe' },
+  fr: { label: 'Infolettre', button: "S'inscrire", credit: 'Conçu et développé par' },
+  en: { label: 'Newsletter', button: 'Subscribe', credit: 'Designed and developed by' },
 }
 </script>
 
@@ -62,8 +62,18 @@ const t = {
         </a>
       </div>
 
-      <!-- Spacer to balance infolettre on the left -->
-      <div class="hidden md:block md:flex-1"></div>
+      <!-- Designer credit -->
+      <p class="text-center md:flex-1 md:text-right">
+        <span class="whitespace-nowrap font-inter text-[11px] font-medium tracking-[0.08em] text-[#fffdf7]/70">
+          {{ t[lang].credit }}
+          <a
+            href="https://insolitestudio.ca"
+            target="_blank"
+            rel="noopener"
+            class="hover:opacity-70 transition-opacity"
+          >insolite&nbsp;↗</a>
+        </span>
+      </p>
 
     </div>
   </footer>
