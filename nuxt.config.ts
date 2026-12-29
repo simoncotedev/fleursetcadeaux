@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/', '/en', '/concepts/vitrine', '/concepts/washi', '/concepts/fineline', '/en/concepts/vitrine', '/en/concepts/washi', '/en/concepts/fineline'],
+      routes: ['/', '/en', '/concepts/vitrine', '/concepts/washi', '/concepts/fineline', '/en/concepts/vitrine', '/en/concepts/washi', '/en/concepts/fineline', '/concepts/zine', '/concepts/affiches', '/concepts/pellicule', '/en/concepts/zine', '/en/concepts/affiches', '/en/concepts/pellicule'],
       crawlLinks: true,
     },
   },
