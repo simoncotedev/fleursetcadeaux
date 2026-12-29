@@ -27,7 +27,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/', '/en'],
+      routes: ['/', '/en', '/concepts/vitrine', '/concepts/washi', '/concepts/fineline', '/en/concepts/vitrine', '/en/concepts/washi', '/en/concepts/fineline', '/concepts/zine', '/concepts/affiches', '/concepts/pellicule', '/en/concepts/zine', '/en/concepts/affiches', '/en/concepts/pellicule'],
       crawlLinks: true,
     },
   },
@@ -42,7 +42,7 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Pirata+One&family=Rye&family=Yesteryear&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap',
         },
       ],
     },
